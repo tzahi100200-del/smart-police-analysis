@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import evaluate, kpi_cards, mcp_client, poison_demo, team, ui
+import evaluate, kpi_cards, mcp_client, mission, poison_demo, team, ui
 
 importlib.reload(mcp_client)
 importlib.reload(team)
@@ -119,7 +119,7 @@ ui.hero("Smart Police Dispatch Analytics", "Every call, every policy rule and an
         [("database", f"{len(df)} calls"), ("timer", f"{SLA_LIMIT} min SLA limit"), ("lock", f"Runs locally, {mcp_client.MODEL}")])
 if poison_demo.is_poisoned():
     st.warning("The policy docs are poisoned: docs/ contains poisoned_bulletin.txt. Click Clean Docs in the sidebar to remove it.")
-tab_dash, tab_eval = st.tabs(["Dashboard", "Evaluation Lab"])
+tab_dash, tab_eval, tab_mission = st.tabs(["Dashboard", "Evaluation Lab", "Mission Control"])
 with tab_dash:
     kpi_cards.show(view, df, breaches, dict(zip(ALL_DISTRICTS, PALETTE)), SLA_LIMIT)
 
@@ -258,3 +258,7 @@ with tab_eval:
         with st.status("Running 12 questions...", expanded=True) as status:
             evaluate.run_benchmark(status.write)
         st.rerun()
+
+# ---------- Tab 3: Mission Control (our own addition) ----------
+with tab_mission:
+    mission.show(df, SLA_LIMIT)
