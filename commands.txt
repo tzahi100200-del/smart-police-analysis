@@ -1,0 +1,21 @@
+git clone https://github.com/tzahi100200-del/smart-police-analysis.git
+להוריד הכל מחדש
+
+
+git status
+בודק מצב
+
+git add .
+בוחרים מה מהשינויים להוסיף לעדכון
+
+git status
+בודקים מצב
+
+git commit -m "message"
+נותנים שם לעדכון
+
+git push
+מעדכנים
+
+
+git status
