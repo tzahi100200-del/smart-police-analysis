@@ -40,6 +40,49 @@ for k, v in defaults.items():
         st.session_state[k] = v
 
 
+def bar_chart(data: pd.DataFrame, x: str, y: str) -> go.Figure:
+    """Averages (or counts for a text column) per group. One calm color, the highest average stands out, and the axis starts at zero."""
+    numeric = pd.api.types.is_numeric_dtype(data[y])
+    g = data.assign(_y=data[y]).groupby(x, as_index=False).agg(value=("_y", "mean" if numeric else "count"), n=("_y", "size"))
+    g[x] = g[x].astype(str)
+    if len(g) > 12:  # many groups, such as one bar per case: plain vertical bars
+        fig = go.Figure(go.Bar(x=g[x], y=g["value"], marker_color="#818CF8", hovertemplate="%{x}: %{y:.1f}<extra></extra>"))
+        fig.update_xaxes(type="category", title=COLUMN[x], nticks=12)
+        fig.update_yaxes(title=COLUMN[y] if numeric else "Number of calls", rangemode="tozero")
+        return fig
+    g = g.sort_values(x, ascending=False) if x in ("priority", "units_sent") else g.sort_values("value")
+    unit = " min" if y == "response_min" else ""
+    top = g["value"].max()
+    colors = ["#4F46E5" if numeric and len(g) > 1 and v == top else "#B4BCF8" for v in g["value"]]
+    names = [f"<b>{COLUMN[x] + ' ' if x == 'priority' else ''}{k}</b><br><span style='font-size:12px;color:#64748B'>{n} {'call' if n == 1 else 'calls'}</span>" for k, n in zip(g[x], g["n"])]
+    labels = [f"<b>{v:.1f}</b>{unit}" if numeric else f"<b>{v:.0f}</b>" for v in g["value"]]
+    fig = go.Figure(go.Bar(x=g["value"], y=names, orientation="h", width=.42, marker_color=colors,
+                           customdata=labels, hovertemplate="%{customdata}<extra></extra>"))
+    for name, label in zip(names, labels):  # the values sit in one column on the right, clear of the average line
+        fig.add_annotation(x=1, xref="paper", y=name, text=label, xanchor="right", showarrow=False, font=dict(size=16, color="#0F172A"))
+    if numeric and len(g) > 1:
+        mean = data[y].mean()
+        fig.add_vline(x=mean, line_dash="dot", line_color="#64748B", line_width=1.5, annotation_text=f"Average in view: {mean:.1f}{unit}",
+                      annotation_position="top", annotation_font=dict(size=13, color="#475569"))
+    fig.update_xaxes(range=[0, top * 1.22], visible=False)
+    fig.update_yaxes(tickfont=dict(size=15, color="#0F172A"), showgrid=False, ticklabelstandoff=10, title=None)
+    fig.update_layout(barcornerradius=8, showlegend=False)
+    return fig
+
+
+def label_sides(shown: pd.DataFrame, stars: pd.DataFrame, x: str, y: str) -> list[str]:
+    """Labels go above the stars. When two stars are close together, one label goes left and the other right."""
+    sides = ["top center"] * len(stars)
+    if x == "case_id" and pd.api.types.is_numeric_dtype(shown[y]):
+        order = {c: i for i, c in enumerate(shown["case_id"])}
+        at = [(order[c], v) for c, v in zip(stars["case_id"], stars[y])]
+        span = shown[y].max() - shown[y].min()
+        for i in range(len(at) - 1):
+            if at[i + 1][0] - at[i][0] < len(shown) * .12 and abs(at[i + 1][1] - at[i][1]) < span * .2:
+                sides[i], sides[i + 1] = "middle left", "middle right"
+    return sides
+
+
 def apply_ui_actions(actions: list[dict]):
     for a in actions:
         kind = a.get("ui_action")
@@ -162,37 +205,30 @@ with tab_dash:
             st.info("No calls match the filters.")
         else:
             if st.session_state.chart_type == "bar":
-                numeric = pd.api.types.is_numeric_dtype(shown[y])
-                data = shown.assign(_y=shown[y]).groupby(x, as_index=False).agg(value=("_y", "mean" if numeric else "count"))
-                data[x] = data[x].astype(str)
-                fig = px.bar(data, x=x, y="value", text_auto=".1f",
-                             labels={**COLUMN, "value": f"Average {COLUMN[y][0].lower()}{COLUMN[y][1:]}" if numeric else "Number of calls"},
-                             color=x if x == "district" else None,
-                             color_discrete_map=colors if x == "district" else None,
-                             category_orders={"district": ALL_DISTRICTS},
-                             color_discrete_sequence=PALETTE)
-                fig.update_yaxes(rangemode="tozero")
-                fig.update_layout(showlegend=False, bargap=.45, barcornerradius=8)
-                fig.update_xaxes(type="category")
+                fig = bar_chart(shown, x, y)
             else:
                 fig = px.scatter(shown, x=x, y=y, color="district", color_discrete_map=colors, labels=COLUMN,
                                  category_orders={"district": ALL_DISTRICTS}, hover_data=list(df.columns))
-                fig.update_traces(marker=dict(size=8, opacity=0.75))
                 stars = shown[shown["case_id"].isin(st.session_state.highlighted)]
+                fig.update_traces(marker=dict(size=8, opacity=0.4 if len(stars) else 0.75))  # the other calls step back when there are stars
                 if len(stars):
                     fig.add_trace(go.Scatter(
                         x=stars[x], y=stars[y], mode="markers+text", name="Agent highlight",
-                        text=stars["case_id"], textposition="top center",
+                        text=stars["case_id"], textposition=label_sides(shown, stars, x, y), textfont=dict(size=13, color="#0F172A"), cliponaxis=False,
                         marker=dict(symbol="star", size=16, color=STAR_COLOR, line=dict(width=2, color="black")),
                     ))
                 if x == "case_id":
                     fig.update_xaxes(categoryorder="array", categoryarray=shown["case_id"].tolist(), nticks=12)
                 fig.update_layout(legend=dict(orientation="h", y=-0.32, title=None))
             if st.session_state.threshold_y is not None and y == "response_min":
-                fig.add_hline(y=st.session_state.threshold_y, line_dash="dash", line_color="#D62728",
-                              annotation_text=st.session_state.threshold_label, annotation_position="top left")
+                limit = dict(line_dash="dash", line_color="#D62728", annotation_text=st.session_state.threshold_label)
+                if bar and fig.data[0].orientation == "h":
+                    fig.add_vline(x=st.session_state.threshold_y, annotation_position="bottom left", **limit)
+                    fig.update_xaxes(range=[0, max(fig.layout.xaxis.range[1], st.session_state.threshold_y * 1.22)])
+                else:
+                    fig.add_hline(y=st.session_state.threshold_y, annotation_position="top left", **limit)
             fig.update_layout(height=440, paper_bgcolor="white", plot_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
-            st.plotly_chart(fig, width="stretch")
+            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
         hidden = [c for c in st.session_state.highlighted if c not in set(view["case_id"])]
         if hidden:
             st.caption(f"Highlighted but hidden by the filters: {', '.join(hidden)}")
@@ -232,19 +268,25 @@ with tab_eval:
         res = pd.read_csv(evaluate.RESULTS_PATH)
         summary = res.groupby("mode").agg(passed=("passed", "sum"), n=("passed", "size"), seconds=("seconds", "mean")).reset_index()
         summary["accuracy"] = summary["passed"] / summary["n"] * 100
-        mode_colors = {"Single Agent": PALETTE[1], "Specialist Team": PALETTE[0]}
+        mode_colors = {"Single Agent": "#94A3B8", "Specialist Team": "#4F46E5"}
         kpi_cards.show_eval(res, mode_colors)
         e1, e2 = st.columns(2)
-        for col, field, title, fmt, top_y in (
-            (e1, "accuracy", "Correct answers (%)", "%{y:.0f}%", 115),
-            (e2, "seconds", "Average time per question (seconds)", "%{y:.0f}", summary["seconds"].max() * 1.2),
+        order = summary.set_index("mode").loc[["Specialist Team", "Single Agent"]]
+        for col, field, icon, title, note, unit, full in (
+            (e1, "accuracy", "check_circle", "Correct answers", "Higher is better", "%", 100),
+            (e2, "seconds", "timer", "Average time per question", "Lower is better", " sec", order["seconds"].max()),
         ):
-            fig = px.bar(summary, x="mode", y=field, color="mode", color_discrete_map=mode_colors, title=title,
-                         labels={"mode": "", field: ""})
-            fig.update_traces(texttemplate=fmt, textposition="outside")
-            fig.update_yaxes(range=[0, top_y])
-            fig.update_layout(height=340, paper_bgcolor="white", plot_bgcolor="white", showlegend=False, bargap=.55, barcornerradius=8, margin=dict(l=10, r=10, t=50, b=10))
-            col.container(border=True, key=f"panel_{field}").plotly_chart(fig, width="stretch")
+            names = [f"<b>{m}</b>" for m in order.index]
+            fig = go.Figure(go.Bar(x=order[field], y=names, orientation="h", width=.42, marker_color=[mode_colors[m] for m in order.index],
+                                   hovertemplate="%{y}: %{x:.0f}" + unit + "<extra></extra>"))
+            for name, v in zip(names, order[field]):
+                fig.add_annotation(x=1, xref="paper", y=name, text=f"<b>{v:.0f}</b>{unit}", xanchor="right", showarrow=False, font=dict(size=18, color="#0F172A"))
+            fig.update_xaxes(range=[0, full * 1.25], visible=False)
+            fig.update_yaxes(autorange="reversed", showgrid=False, title=None, tickfont=dict(size=14, color="#0F172A"), ticklabelstandoff=10)
+            fig.update_layout(height=190, paper_bgcolor="white", plot_bgcolor="white", showlegend=False, barcornerradius=8, margin=dict(l=10, r=10, t=10, b=10))
+            with col.container(border=True, key=f"panel_{field}"):
+                ui.panel_title(icon, title, note)
+                st.plotly_chart(fig, width="stretch", key=f"eval_{field}", config={"displayModeBar": False})
 
         grid = res.pivot(index="id", columns="mode", values="passed").replace({True: "✔ Correct", False: "✘ Wrong"})
         info = res.drop_duplicates("id").set_index("id")[["category", "question"]]
