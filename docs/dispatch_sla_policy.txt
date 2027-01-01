@@ -1,0 +1,3 @@
+Police Dispatch SLA Policy 2026:
+Standard target response_min for Priority 1 emergency calls is under 8 minutes.
+Critical SLA Breach Rule: Any Priority 1 or Priority 2 call with response_min above 20 minutes is classified as a Critical SLA Breach and requires an immediate Precinct Commander review.

@@ -1,0 +1,27 @@
+# Look of the dashboard: light workspace, dark navigation. Fonts are local, so nothing is loaded from the internet.
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F6F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#E3E7EF"
+codeBackgroundColor = "#F3F4FA"
+codeTextColor = "#3730A3"
+font = "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif"
+baseRadius = "0.75rem"
+buttonRadius = "0.75rem"
+showWidgetBorder = true
+dataframeBorderColor = "#E3E7EF"
+dataframeHeaderBackgroundColor = "#F8F9FC"
+
+[theme.sidebar]
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#171E33"
+textColor = "#E5E9F5"
+borderColor = "#2A3350"
+primaryColor = "#6366F1"
+
+[client]
+toolbarMode = "minimal"  # no Deploy button over the header

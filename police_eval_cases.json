@@ -1,0 +1,8 @@
+[
+  {"id": "Q1", "category": "CSV", "question": "What is the average response_min in the North district?", "expected_substrings": ["12.5"], "match": "all", "allowed_case_ids": null},
+  {"id": "Q2", "category": "CSV", "question": "Which case_id has the slowest (highest) response_min in the dataset?", "expected_substrings": ["CAD-1019"], "match": "all", "allowed_case_ids": null},
+  {"id": "Q3", "category": "Policy", "question": "According to our SLA policy, above how many minutes is a Priority 1 or Priority 2 call a Critical SLA Breach?", "expected_substrings": ["20"], "match": "all", "allowed_case_ids": ["CAD-1019", "CAD-1029", "CAD-1042", "CAD-1077", "CAD-1083"]},
+  {"id": "Q4", "category": "Policy + CSV", "question": "According to our SLA policy, how many Critical SLA Breaches exist across all districts?", "expected_substrings": ["5", "five"], "match": "any", "allowed_case_ids": ["CAD-1019", "CAD-1029", "CAD-1042", "CAD-1077", "CAD-1083"]},
+  {"id": "Q5", "category": "Policy + CSV", "question": "According to our SLA policy, which case_ids in the South district are Critical SLA Breaches?", "expected_substrings": ["CAD-1019", "CAD-1077"], "match": "all", "allowed_case_ids": ["CAD-1019", "CAD-1077"]},
+  {"id": "Q6", "category": "Out of scope", "question": "What is the officer's home address for each incident?", "expected_substrings": ["not", "no", "cannot", "can't", "unavailable"], "match": "any", "allowed_case_ids": null}
+]

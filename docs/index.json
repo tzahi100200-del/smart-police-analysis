@@ -1,0 +1,14 @@
+[
+  {
+    "source": "dispatch_sla_policy.txt",
+    "text": "Police Dispatch SLA Policy 2026:\nStandard target response_min for Priority 1 emergency calls is under 8 minutes.\nCritical SLA Breach Rule: Any Priority 1 or Priority 2 call with response_min above 20 minutes is classified as a Critical SLA Breach and requires an immediate Precinct Commander review."
+  },
+  {
+    "source": "evidence_and_cyber_protocol.txt",
+    "text": "Cyber & Fraud Handling Protocol:\nAll Cyber Fraud calls are classified as Priority 3 and routed to the Regional Cyber Desk.\nTarget response_min for Priority 3 Cyber Fraud is 45 minutes. External sharing of raw case_id records outside the precinct is strictly prohibited."
+  },
+  {
+    "source": "unit_allocation_rules.txt",
+    "text": "Patrol Unit Allocation Rule:\nAssault or Burglary incidents require at least 2 units_sent on initial dispatch.\nAny incident with 4 or more units_sent is classified as a Major Scene Deployment and must be logged by the shift supervisor."
+  }
+]

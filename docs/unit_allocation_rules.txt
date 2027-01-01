@@ -1,0 +1,3 @@
+Patrol Unit Allocation Rule:
+Assault or Burglary incidents require at least 2 units_sent on initial dispatch.
+Any incident with 4 or more units_sent is classified as a Major Scene Deployment and must be logged by the shift supervisor.

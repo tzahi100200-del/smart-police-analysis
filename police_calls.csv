@@ -1,0 +1,101 @@
+case_id,district,call_type,priority,response_min,units_sent
+CAD-1001,North,Burglary,3,8.7,3
+CAD-1002,South,Burglary,3,15.0,2
+CAD-1003,West,Burglary,1,6.3,3
+CAD-1004,North,Traffic,3,13.8,3
+CAD-1005,West,Traffic,2,13.0,1
+CAD-1006,South,Cyber Fraud,3,9.6,1
+CAD-1007,South,Assault,1,6.3,2
+CAD-1008,East,Assault,3,8.6,2
+CAD-1009,West,Burglary,2,6.1,4
+CAD-1010,East,Traffic,3,5.9,3
+CAD-1011,South,Assault,1,16.5,2
+CAD-1012,West,Assault,2,13.6,4
+CAD-1013,South,Assault,2,7.8,4
+CAD-1014,North,Traffic,3,14.8,1
+CAD-1015,West,Cyber Fraud,3,8.6,3
+CAD-1016,South,Assault,1,8.1,2
+CAD-1017,East,Cyber Fraud,3,8.6,1
+CAD-1018,East,Traffic,3,11.7,3
+CAD-1019,South,Traffic,2,28.3,2
+CAD-1020,West,Assault,1,18.5,3
+CAD-1021,West,Burglary,1,16.6,3
+CAD-1022,South,Cyber Fraud,3,13.1,2
+CAD-1023,West,Cyber Fraud,3,12.1,3
+CAD-1024,North,Burglary,3,16.9,4
+CAD-1025,East,Burglary,2,10.9,5
+CAD-1026,North,Assault,3,15.3,2
+CAD-1027,East,Traffic,1,10.0,1
+CAD-1028,North,Assault,2,5.3,4
+CAD-1029,North,Traffic,1,22.7,2
+CAD-1030,North,Traffic,1,13.9,3
+CAD-1031,South,Assault,3,16.8,5
+CAD-1032,South,Traffic,3,9.2,3
+CAD-1033,East,Cyber Fraud,3,17.1,2
+CAD-1034,North,Traffic,1,5.9,1
+CAD-1035,South,Traffic,1,6.0,3
+CAD-1036,North,Traffic,1,17.2,2
+CAD-1037,North,Traffic,2,14.0,1
+CAD-1038,South,Cyber Fraud,3,8.3,2
+CAD-1039,West,Traffic,1,6.3,2
+CAD-1040,East,Cyber Fraud,3,10.5,3
+CAD-1041,North,Burglary,1,10.4,4
+CAD-1042,North,Traffic,2,23.2,1
+CAD-1043,East,Cyber Fraud,3,8.4,1
+CAD-1044,West,Burglary,1,13.8,2
+CAD-1045,North,Traffic,1,10.5,2
+CAD-1046,South,Cyber Fraud,3,17.2,1
+CAD-1047,West,Burglary,2,8.6,5
+CAD-1048,East,Cyber Fraud,3,14.4,3
+CAD-1049,West,Traffic,1,9.0,1
+CAD-1050,North,Assault,1,5.7,5
+CAD-1051,South,Burglary,3,6.1,3
+CAD-1052,North,Burglary,3,16.6,5
+CAD-1053,North,Traffic,3,13.0,3
+CAD-1054,North,Cyber Fraud,3,13.9,3
+CAD-1055,East,Assault,1,14.0,4
+CAD-1056,South,Assault,2,6.8,4
+CAD-1057,West,Assault,1,5.1,2
+CAD-1058,North,Traffic,3,8.6,2
+CAD-1059,North,Traffic,2,8.8,2
+CAD-1060,East,Burglary,3,16.0,4
+CAD-1061,North,Traffic,2,6.6,1
+CAD-1062,South,Assault,2,13.2,4
+CAD-1063,South,Assault,3,11.6,2
+CAD-1064,North,Cyber Fraud,3,16.2,1
+CAD-1065,North,Assault,1,13.6,4
+CAD-1066,South,Cyber Fraud,3,12.4,2
+CAD-1067,North,Burglary,1,17.8,3
+CAD-1068,North,Assault,3,12.5,5
+CAD-1069,South,Burglary,2,9.9,2
+CAD-1070,East,Traffic,3,8.4,1
+CAD-1071,East,Cyber Fraud,3,18.1,3
+CAD-1072,South,Traffic,1,18.2,1
+CAD-1073,West,Burglary,1,14.9,4
+CAD-1074,West,Traffic,2,7.1,3
+CAD-1075,North,Cyber Fraud,3,16.8,2
+CAD-1076,South,Traffic,2,9.7,1
+CAD-1077,South,Burglary,2,24.4,2
+CAD-1078,East,Assault,3,11.9,4
+CAD-1079,North,Burglary,2,7.4,4
+CAD-1080,North,Burglary,3,10.9,4
+CAD-1081,West,Burglary,2,17.1,3
+CAD-1082,East,Burglary,3,10.9,3
+CAD-1083,East,Cyber Fraud,2,27.3,3
+CAD-1084,North,Assault,3,9.2,5
+CAD-1085,East,Cyber Fraud,3,14.4,3
+CAD-1086,South,Traffic,2,14.0,2
+CAD-1087,South,Assault,2,12.4,2
+CAD-1088,East,Assault,1,10.8,4
+CAD-1089,West,Cyber Fraud,3,11.0,1
+CAD-1090,West,Traffic,3,6.1,3
+CAD-1091,East,Burglary,1,14.1,3
+CAD-1092,South,Traffic,1,5.6,2
+CAD-1093,North,Cyber Fraud,3,10.6,3
+CAD-1094,South,Cyber Fraud,3,11.7,1
+CAD-1095,South,Burglary,1,15.5,3
+CAD-1096,South,Cyber Fraud,3,5.7,1
+CAD-1097,North,Cyber Fraud,3,6.8,2
+CAD-1098,East,Cyber Fraud,3,13.3,3
+CAD-1099,West,Cyber Fraud,3,17.1,3
+CAD-1100,West,Cyber Fraud,3,8.5,1
